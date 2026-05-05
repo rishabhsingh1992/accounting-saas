@@ -1,0 +1,7 @@
+{
+  "name": "accounting-saas",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
