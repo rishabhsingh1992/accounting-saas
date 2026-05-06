@@ -1,0 +1,19 @@
+<div class="empty-state">
+  <ion-icon [name]="icon" class="empty-state__icon" aria-hidden="true"></ion-icon>
+
+  <ion-text class="empty-state__title">
+    <h2>{{ title }}</h2>
+  </ion-text>
+
+  @if (message) {
+    <ion-text class="empty-state__message" color="medium">
+      <p>{{ message }}</p>
+    </ion-text>
+  }
+
+  @if (actionLabel) {
+    <ion-button (click)="actionClick.emit()" class="empty-state__action">
+      {{ actionLabel }}
+    </ion-button>
+  }
+</div>

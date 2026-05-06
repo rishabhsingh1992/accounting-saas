@@ -1,0 +1,21 @@
+@for (card of cards; track card) {
+  <ion-card>
+    <ion-card-content>
+      @for (row of rowLines; track row) {
+        <ion-item lines="none" class="skeleton-item">
+          @if (showAvatar) {
+            <ion-avatar slot="start">
+              <ion-skeleton-text [animated]="true"></ion-skeleton-text>
+            </ion-avatar>
+          }
+          <ion-label>
+            <ion-skeleton-text
+              [animated]="true"
+              [style.width]="row === 0 ? '60%' : row === rowLines.length - 1 ? '40%' : '80%'"
+            ></ion-skeleton-text>
+          </ion-label>
+        </ion-item>
+      }
+    </ion-card-content>
+  </ion-card>
+}
