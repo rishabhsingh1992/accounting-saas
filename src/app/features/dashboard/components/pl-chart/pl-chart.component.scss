@@ -1,0 +1,16 @@
+.chart-placeholder {
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--ion-border-color, #e0e0e0);
+  border-radius: 8px;
+  color: var(--ion-color-medium);
+  font-size: 14px;
+}
+
+// .chart-wrap {
+//   position: relative;
+//   height: 260px;
+//   width: 100%;
+// }

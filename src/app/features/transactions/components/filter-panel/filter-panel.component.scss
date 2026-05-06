@@ -1,0 +1,69 @@
+.filter-group {
+  margin-bottom: 20px;
+}
+
+.filter-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--ion-color-medium);
+  margin: 0 0 8px 4px;
+}
+
+.filter-input {
+  --border-radius: 8px;
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.check-item {
+  --min-height: 36px;
+  cursor: pointer;
+}
+
+.status-label {
+  font-size: 13px;
+  text-transform: capitalize;
+
+  &[data-status='paid']    { color: var(--ion-color-success); }
+  &[data-status='pending'] { color: var(--ion-color-warning-shade, #c9990a); }
+  &[data-status='overdue'] { color: var(--ion-color-danger); }
+  &[data-status='draft']   { color: var(--ion-color-medium); }
+}
+
+.radio-row {
+  display: flex;
+  gap: 0;
+
+  ion-item {
+    --min-height: 36px;
+  }
+}
+
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .filter-input { flex: 1; }
+}
+
+.range-sep {
+  color: var(--ion-color-medium);
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.footer-actions {
+  display: flex;
+  gap: 12px;
+  padding: 8px 16px;
+
+  ion-button:last-child {
+    flex: 1;
+  }
+}

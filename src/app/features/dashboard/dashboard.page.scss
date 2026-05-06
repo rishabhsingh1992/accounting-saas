@@ -1,0 +1,74 @@
+.dash-container {
+  padding: 16px;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section {
+  width: 100%;
+}
+
+/* Date Range Presets */
+.presets-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.presets-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+
+  ion-chip {
+    flex-shrink: 0;
+    cursor: pointer;
+    font-size: 13px;
+    height: 32px;
+  }
+}
+
+.custom-range {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  .date-input {
+    flex: 1;
+    min-width: 140px;
+    --border-radius: 8px;
+  }
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+
+  @media (min-width: 600px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Chart / Content Cards */
+.chart-card {
+  background: var(--ion-card-background, var(--ion-background-color));
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.section-title {
+  margin: 0 0 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ion-text-color);
+}

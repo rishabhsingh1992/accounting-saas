@@ -1,0 +1,127 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Filters</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="closed.emit()">
+        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Search -->
+  <div class="filter-group">
+    <p class="filter-label">Search</p>
+    <ion-item lines="outline" class="filter-input">
+      <ion-input
+        placeholder="Description or counterparty…"
+        [value]="draft().search"
+        (ionInput)="setField('search', $any($event).detail.value ?? '')">
+      </ion-input>
+    </ion-item>
+  </div>
+
+  <!-- Status -->
+  <div class="filter-group">
+    <p class="filter-label">Status</p>
+    <div class="checkbox-grid">
+      @for (s of statuses; track s) {
+        <ion-item lines="none" class="check-item" (click)="toggleStatus(s)">
+          <ion-checkbox slot="start" [checked]="isStatusChecked(s)" (click)="$event.stopPropagation()"></ion-checkbox>
+          <ion-label class="status-label" [attr.data-status]="s">{{ s | titlecase }}</ion-label>
+        </ion-item>
+      }
+    </div>
+  </div>
+
+  <!-- Type -->
+  <div class="filter-group">
+    <p class="filter-label">Type</p>
+    <ion-radio-group
+      [value]="draft().type"
+      (ionChange)="setField('type', $any($event).detail.value)">
+      <div class="radio-row">
+        <ion-item lines="none"><ion-radio value="">All</ion-radio><ion-label class="ion-margin-start">All</ion-label></ion-item>
+        <ion-item lines="none"><ion-radio value="income"></ion-radio><ion-label class="ion-margin-start">Income</ion-label></ion-item>
+        <ion-item lines="none"><ion-radio value="expense"></ion-radio><ion-label class="ion-margin-start">Expense</ion-label></ion-item>
+      </div>
+    </ion-radio-group>
+  </div>
+
+  <!-- Category -->
+  <div class="filter-group">
+    <p class="filter-label">Category</p>
+    <ion-item lines="outline" class="filter-input">
+      <ion-select
+        placeholder="All categories"
+        [value]="draft().category"
+        (ionChange)="setField('category', $any($event).detail.value)">
+        <ion-select-option value="">All</ion-select-option>
+        @for (cat of categories; track cat) {
+          <ion-select-option [value]="cat">{{ cat }}</ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+  </div>
+
+  <!-- Amount Range -->
+  <div class="filter-group">
+    <p class="filter-label">Amount Range</p>
+    <div class="range-row">
+      <ion-item lines="outline" class="filter-input">
+        <ion-input
+          type="number"
+          placeholder="Min $"
+          [value]="draft().amountMin ?? ''"
+          (ionInput)="setField('amountMin', +$any($event).detail.value || null)">
+        </ion-input>
+      </ion-item>
+      <span class="range-sep">—</span>
+      <ion-item lines="outline" class="filter-input">
+        <ion-input
+          type="number"
+          placeholder="Max $"
+          [value]="draft().amountMax ?? ''"
+          (ionInput)="setField('amountMax', +$any($event).detail.value || null)">
+        </ion-input>
+      </ion-item>
+    </div>
+  </div>
+
+  <!-- Date Range -->
+  <div class="filter-group">
+    <p class="filter-label">Date Range</p>
+    <div class="range-row">
+      <ion-item lines="outline" class="filter-input">
+        <ion-input
+          type="date"
+          [value]="draft().dateFrom"
+          (ionChange)="setField('dateFrom', $any($event).detail.value ?? '')">
+        </ion-input>
+      </ion-item>
+      <span class="range-sep">—</span>
+      <ion-item lines="outline" class="filter-input">
+        <ion-input
+          type="date"
+          [value]="draft().dateTo"
+          (ionChange)="setField('dateTo', $any($event).detail.value ?? '')">
+        </ion-input>
+      </ion-item>
+    </div>
+  </div>
+
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <div class="footer-actions">
+      <ion-button fill="outline" color="medium" (click)="reset()">
+        <ion-icon slot="start" name="refresh-outline"></ion-icon>
+        Reset
+      </ion-button>
+      <ion-button expand="block" (click)="apply()">Apply Filters</ion-button>
+    </div>
+  </ion-toolbar>
+</ion-footer>

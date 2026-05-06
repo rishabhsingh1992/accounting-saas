@@ -1,0 +1,181 @@
+/* ── Bulk Action Bar ────────────────────────────────── */
+.bulk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: var(--ion-color-primary);
+  color: #fff;
+  animation: slide-down 0.2s ease;
+
+  .bulk-count {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .bulk-actions {
+    display: flex;
+    gap: 4px;
+
+    ion-button {
+      --color: #fff;
+      font-size: 13px;
+    }
+  }
+}
+
+@keyframes slide-down {
+  from { transform: translateY(-100%); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+
+/* ── Filter Badge ───────────────────────────────────── */
+.filter-badge {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  font-size: 9px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 8px;
+}
+
+/* ── Table Wrapper (sticky headers + horizontal scroll) */
+.table-wrap {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: calc(100vh - 180px);
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Table ──────────────────────────────────────────── */
+.txn-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  white-space: nowrap;
+
+  /* Sticky header */
+  thead tr th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--ion-background-color, #fff);
+    border-bottom: 2px solid var(--ion-border-color, #e0e0e0);
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ion-color-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    user-select: none;
+
+    &.sortable { cursor: pointer; }
+
+    &.sortable:hover {
+      background: var(--ion-color-light, #f4f5f8);
+      color: var(--ion-color-primary);
+    }
+
+    &.active-sort {
+      color: var(--ion-color-primary);
+    }
+  }
+
+  /* Body rows */
+  tbody tr {
+    cursor: pointer;
+    transition: background 0.12s;
+    border-bottom: 1px solid var(--ion-border-color, #eee);
+
+    &:hover        { background: var(--ion-color-light, #f4f5f8); }
+    &.row-selected { background: rgba(56, 128, 255, 0.08); }
+
+    td {
+      padding: 10px 14px;
+      color: var(--ion-text-color);
+      vertical-align: middle;
+    }
+  }
+}
+
+/* ── Check column ───────────────────────────────────── */
+.col-check {
+  width: 44px;
+  padding: 10px 8px !important;
+}
+
+/* ── Sort icon ──────────────────────────────────────── */
+.th-inner {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sort-icon {
+  font-size: 12px;
+  opacity: 0.3;
+  transition: opacity 0.15s, color 0.15s;
+
+  &--active {
+    opacity: 1;
+    color: var(--ion-color-primary);
+  }
+}
+
+/* ── Cell types ─────────────────────────────────────── */
+.cell-date {
+  color: var(--ion-color-medium);
+  font-size: 12px;
+}
+
+.cell-amount {
+  font-weight: 600;
+  &.income  { color: var(--ion-color-success); }
+  &.expense { color: var(--ion-color-danger);  }
+}
+
+.status-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  text-transform: capitalize;
+
+  &[data-status='paid']    { background: rgba(45, 211, 111, 0.15); color: var(--ion-color-success); }
+  &[data-status='pending'] { background: rgba(255, 196, 9, 0.15);  color: #c9990a; }
+  &[data-status='overdue'] { background: rgba(235, 68, 90, 0.15);  color: var(--ion-color-danger); }
+  &[data-status='draft']   { background: rgba(146, 148, 156, 0.15);color: var(--ion-color-medium); }
+}
+
+.type-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  text-transform: capitalize;
+
+  &[data-type='income']  { background: rgba(56, 128, 255, 0.12); color: var(--ion-color-primary); }
+  &[data-type='expense'] { background: rgba(235, 68, 90, 0.12);  color: var(--ion-color-danger);  }
+}
+
+/* ── Empty state ────────────────────────────────────── */
+.empty-cell {
+  text-align: center;
+  padding: 48px 16px !important;
+  color: var(--ion-color-medium);
+  font-size: 14px;
+}
+
+/* ── Row count ──────────────────────────────────────── */
+.row-count {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ion-color-medium);
+  padding: 12px;
+  margin: 0;
+}

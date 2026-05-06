@@ -1,0 +1,17 @@
+<div class="kpi-card" [attr.data-color]="kpi().color">
+  <div class="kpi-header">
+    <span class="kpi-icon">
+      <ion-icon [name]="kpi().icon"></ion-icon>
+    </span>
+    <span class="kpi-title">{{ kpi().title }}</span>
+  </div>
+
+  <div class="kpi-value">{{ formattedValue() }}</div>
+
+  <div class="kpi-trend"
+    [class.positive]="isPositive()"
+    [class.negative]="isNegative()">
+    <ion-icon [name]="trendIcon()"></ion-icon>
+    <span>{{ absChange() }}% vs last period</span>
+  </div>
+</div>

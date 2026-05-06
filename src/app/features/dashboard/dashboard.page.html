@@ -1,0 +1,63 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Analytics Dashboard</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="dash-container">
+
+    <!-- Date Range Preset Picker -->
+    <div class="section presets-section">
+      <div class="presets-scroll">
+        @for (preset of presets; track preset.value) {
+          <ion-chip
+            [color]="selected() === preset.value ? 'primary' : 'medium'"
+            [outline]="selected() !== preset.value"
+            (click)="setPreset(preset.value)">
+            <ion-label>{{ preset.label }}</ion-label>
+          </ion-chip>
+        }
+      </div>
+
+      @if (selected() === 'custom') {
+        <div class="custom-range">
+          <ion-item lines="outline" class="date-input">
+            <ion-label position="stacked">From</ion-label>
+            <ion-input type="date" [value]="customStart()" (ionInput)="customStart.set($any($event).detail.value)"></ion-input>
+          </ion-item>
+          <ion-item lines="outline" class="date-input">
+            <ion-label position="stacked">To</ion-label>
+            <ion-input type="date" [value]="customEnd()" (ionInput)="customEnd.set($any($event).detail.value)"></ion-input>
+          </ion-item>
+        </div>
+      }
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="section kpi-grid">
+      @for (kpi of kpis(); track kpi.title) {
+        <app-kpi-card [kpi]="kpi"></app-kpi-card>
+      }
+    </div>
+
+    <!-- Monthly P&L Chart -->
+    <div class="section chart-card">
+      <h3 class="section-title">Monthly P&amp;L</h3>
+      <app-pl-chart [data]="monthlyPL()"></app-pl-chart>
+    </div>
+
+    <!-- Expense Breakdown -->
+    <div class="section chart-card">
+      <h3 class="section-title">Expense Breakdown</h3>
+      <app-expense-donut [categories]="expenseCategories()"></app-expense-donut>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="section chart-card">
+      <h3 class="section-title">Recent Activity</h3>
+      <app-activity-feed [items]="recentActivity"></app-activity-feed>
+    </div>
+
+  </div>
+</ion-content>

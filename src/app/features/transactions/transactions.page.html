@@ -1,0 +1,163 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Transactions</ion-title>
+    <ion-buttons slot="end">
+
+      <!-- Column Visibility -->
+      <ion-button id="col-toggle-btn" title="Toggle columns">
+        <ion-icon slot="icon-only" name="options-outline"></ion-icon>
+      </ion-button>
+
+      <!-- Filter Button -->
+      <ion-button (click)="filterOpen.set(true)" title="Filters">
+        <ion-icon slot="icon-only" name="filter-outline"></ion-icon>
+        @if (activeFilterCount() > 0) {
+          <ion-badge color="warning" class="filter-badge">{{ activeFilterCount() }}</ion-badge>
+        }
+      </ion-button>
+
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<!-- Column Toggle Popover -->
+<ion-popover trigger="col-toggle-btn" triggerAction="click" [dismissOnSelect]="false">
+  <ng-template>
+    @for (col of columns(); track col.key) {
+      <ion-item button (click)="toggleColumn(col.key)" lines="full">
+        <ion-checkbox
+          slot="start"
+          [checked]="col.visible"
+          (click)="$event.stopPropagation()">
+        </ion-checkbox>
+        <ion-label>{{ col.label }}</ion-label>
+      </ion-item>
+    }
+  </ng-template>
+</ion-popover>
+
+<!-- Filter Modal -->
+<ion-modal [isOpen]="filterOpen()" (ionModalDidDismiss)="filterOpen.set(false)">
+  <ng-template>
+    <app-filter-panel
+      [filters]="filters()"
+      (applied)="applyFilters($event)"
+      (closed)="filterOpen.set(false)">
+    </app-filter-panel>
+  </ng-template>
+</ion-modal>
+
+<ion-content>
+
+  <!-- Bulk Action Bar -->
+  @if (selectionCount() > 0) {
+    <div class="bulk-bar">
+      <span class="bulk-count">{{ selectionCount() }} selected</span>
+      <div class="bulk-actions">
+        <ion-button fill="clear" color="medium" size="small" (click)="bulkStatusChange()">
+          <ion-icon slot="start" name="swap-vertical-outline"></ion-icon>
+          Status
+        </ion-button>
+        <ion-button fill="clear" color="primary" size="small" (click)="bulkExport()">
+          <ion-icon slot="start" name="download-outline"></ion-icon>
+          Export
+        </ion-button>
+        <ion-button fill="clear" color="danger" size="small" (click)="bulkDelete()">
+          <ion-icon slot="start" name="trash-outline"></ion-icon>
+          Delete
+        </ion-button>
+        <ion-button fill="clear" color="medium" size="small" (click)="clearSelection()">
+          <ion-icon slot="icon-only" name="close-circle-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  }
+
+  <!-- Table -->
+  <div class="table-wrap">
+    <table class="txn-table">
+      <thead>
+        <tr>
+          <!-- Select All -->
+          <th class="col-check">
+            <ion-checkbox
+              [checked]="allSelected()"
+              [indeterminate]="someSelected()"
+              (ionChange)="toggleAll($any($event).detail.checked)">
+            </ion-checkbox>
+          </th>
+
+          <!-- Column Headers -->
+          @for (col of visibleColumns(); track col.key) {
+            <th
+              [class.sortable]="col.sortable"
+              [class.active-sort]="isSortActive(col.key)"
+              (click)="col.sortable && sort(col.key)">
+              <span class="th-inner">
+                {{ col.label }}
+                @if (col.sortable) {
+                  <ion-icon
+                    [name]="sortIcon(col.key)"
+                    class="sort-icon"
+                    [class.sort-icon--active]="isSortActive(col.key)">
+                  </ion-icon>
+                }
+              </span>
+            </th>
+          }
+        </tr>
+      </thead>
+
+      <tbody>
+        @if (filteredSorted().length === 0) {
+          <tr>
+            <td [attr.colspan]="visibleColumns().length + 1" class="empty-cell">
+              No transactions match your filters.
+            </td>
+          </tr>
+        }
+
+        @for (row of filteredSorted(); track row.id) {
+          <tr [class.row-selected]="isSelected(row.id)" (click)="toggleRow(row.id)">
+            <td class="col-check" (click)="$event.stopPropagation()">
+              <ion-checkbox
+                [checked]="isSelected(row.id)"
+                (ionChange)="toggleRow(row.id)"
+                (click)="$event.stopPropagation()">
+              </ion-checkbox>
+            </td>
+
+            @for (col of visibleColumns(); track col.key) {
+              <td>
+                @switch (col.key) {
+                  @case ('date') {
+                    <span class="cell-date">{{ formatDate(row.date) }}</span>
+                  }
+                  @case ('amount') {
+                    <span class="cell-amount" [class.income]="row.type === 'income'" [class.expense]="row.type === 'expense'">
+                      {{ formatAmount(row.amount, row.type) }}
+                    </span>
+                  }
+                  @case ('status') {
+                    <span class="status-badge" [attr.data-status]="row.status">{{ row.status }}</span>
+                  }
+                  @case ('type') {
+                    <span class="type-badge" [attr.data-type]="row.type">{{ row.type }}</span>
+                  }
+                  @default {
+                    {{ row[col.key] }}
+                  }
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p class="row-count">
+    Showing {{ filteredSorted().length }} of {{ totalCount() }} transactions
+  </p>
+
+</ion-content>

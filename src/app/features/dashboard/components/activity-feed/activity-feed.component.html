@@ -1,0 +1,26 @@
+<ul class="feed">
+  @for (item of items(); track item.id) {
+    <li class="feed-item">
+      <span class="feed-icon" [attr.data-type]="item.type">
+        <ion-icon [name]="typeIcon(item.type)"></ion-icon>
+      </span>
+
+      <div class="feed-body">
+        <div class="feed-row">
+          <span class="feed-title">{{ item.title }}</span>
+          <span class="feed-amount" [class.negative]="item.amount < 0">
+            {{ formatAmount(item.amount) }}
+          </span>
+        </div>
+        <div class="feed-row feed-meta">
+          <span class="feed-counterparty">{{ item.counterparty }}</span>
+          <span class="feed-date">{{ formatDate(item.date) }}</span>
+        </div>
+      </div>
+
+      <span class="status-badge" [attr.data-status]="item.status">
+        {{ statusLabel(item.status) }}
+      </span>
+    </li>
+  }
+</ul>

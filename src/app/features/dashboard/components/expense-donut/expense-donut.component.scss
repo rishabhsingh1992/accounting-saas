@@ -1,0 +1,15 @@
+.chart-placeholder {
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--ion-border-color, #e0e0e0);
+  border-radius: 8px;
+  color: var(--ion-color-medium);
+  font-size: 14px;
+}
+
+// .donut-layout { ... }
+// .donut-wrap { ... }
+// .donut-center { ... }
+// .legend { ... }
