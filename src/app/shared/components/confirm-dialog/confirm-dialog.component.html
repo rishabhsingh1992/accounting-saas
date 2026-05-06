@@ -1,0 +1,8 @@
+<ion-alert
+  [isOpen]="isOpen"
+  [header]="header"
+  [subHeader]="subHeader || undefined"
+  [message]="message"
+  [buttons]="alertButtons"
+  (didDismiss)="onDidDismiss($event)"
+></ion-alert>

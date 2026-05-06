@@ -1,0 +1,18 @@
+ion-card {
+  margin: 0 0 1rem;
+}
+
+.skeleton-item {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  margin-bottom: 0.5rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+ion-avatar {
+  width: 40px;
+  height: 40px;
+}

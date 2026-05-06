@@ -1,0 +1,9 @@
+<ion-toast
+  [isOpen]="isOpen"
+  [message]="message"
+  [duration]="duration"
+  color="danger"
+  position="top"
+  [buttons]="[{ icon: 'close-circle-outline', role: 'cancel' }]"
+  (didDismiss)="onDidDismiss()"
+></ion-toast>

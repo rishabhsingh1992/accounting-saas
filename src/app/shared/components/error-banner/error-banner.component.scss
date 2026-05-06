@@ -1,0 +1,4 @@
+// Styles scoped to the host; the toast renders in the ion-app overlay.
+:host {
+  display: contents;
+}
